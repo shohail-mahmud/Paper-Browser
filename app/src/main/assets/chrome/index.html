@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paper</title>
+<link rel="stylesheet" href="chrome.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ============================== Top: the address pill ============================== -->
+  <div class="topwrap">
+    <header class="topbar" id="topbar">
+      <div class="pill" id="pill">
+        <button class="lead" id="omni-lead" type="button" data-act="site-info" aria-label="Site information"></button>
+        <button class="pill-text" id="pill-text" type="button" data-act="edit" aria-label="Search or enter address"></button>
+        <button class="shield" id="omni-shield" type="button" data-act="site-info" aria-label="Tracking protection" hidden></button>
+      </div>
+      <button class="ibtn" id="btn-reload" type="button" data-act="reload" aria-label="Reload"></button>
+    </header>
+    <div class="loadbar" id="loadbar"></div>
+  </div>
+
+  <div class="banner" id="banner" hidden></div>
+
+  <!-- ============================== The page ============================== -->
+  <div class="stage" id="stage">
+    <main class="content" id="content"><div class="zoomwrap" id="zoomwrap"></div></main>
+    <div class="chip" id="chip" hidden></div>
+  </div>
+
+  <!-- ============================== Bottom toolbar ============================== -->
+  <nav class="toolbar" id="toolbar" aria-label="Browser">
+    <button class="tbtn" id="btn-back" type="button" data-act="back" aria-label="Back"></button>
+    <button class="tbtn" id="btn-fwd" type="button" data-act="fwd" aria-label="Forward"></button>
+    <button class="tbtn" id="btn-tools" type="button" data-act="toggle-tools" aria-label="Page tools" aria-pressed="false"></button>
+    <button class="tbtn" id="btn-tabs" type="button" data-act="tabs-toggle" aria-label="Tabs" aria-pressed="false"><span class="tabcount" id="tabcount">1</span></button>
+    <button class="tbtn" id="btn-menu" type="button" data-act="menu" aria-label="Menu" aria-pressed="false"></button>
+  </nav>
+
+  <!-- ============================== Sheets ============================== -->
+  <div class="scrim" id="scrim" data-act="scrim" hidden></div>
+  <section class="sheet" id="sheet-menu" role="dialog" aria-label="Menu" hidden></section>
+  <section class="sheet" id="tools-panel" role="dialog" aria-label="Page tools" hidden></section>
+  <section class="sheet popover" id="pop-calendar" role="dialog" aria-label="Calendar" hidden></section>
+  <section class="sheet popover" id="pop-alarms" role="dialog" aria-label="Alarms" hidden></section>
+  <section class="sheet popover" id="pop-site" role="dialog" aria-label="Site information" hidden></section>
+
+  <!-- ============================== Address and search editor ============================== -->
+  <section class="editor" id="editor" aria-label="Search or enter address" hidden>
+    <div class="ed-bar">
+      <div class="ed-field" id="omnibox">
+        <button class="engine" id="engine-btn" type="button" data-act="engine-open" aria-haspopup="menu" aria-expanded="false" aria-label="Search engine"></button>
+        <input id="addr" type="text" inputmode="url" enterkeyhint="go" placeholder="Search or enter address"
+               aria-label="Search or enter address" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+      </div>
+      <button class="linkbtn" type="button" data-act="edit-cancel">Cancel</button>
+    </div>
+    <div class="menu" id="engine-menu" role="menu" hidden></div>
+    <div class="drop" id="addr-drop" role="listbox" aria-label="Suggestions" hidden></div>
+  </section>
+
+  <!-- ============================== Tab switcher ============================== -->
+  <section class="tabswitch" id="tabswitch" aria-label="Tabs" hidden>
+    <header class="ts-head"><span class="ts-title" id="ts-title">Tabs</span>
+      <button class="btn" type="button" data-act="tabs-toggle">Done</button></header>
+    <div class="tabgrid" id="tabs" role="tablist"></div>
+    <footer class="ts-foot"><button class="btn primary wide" type="button" data-act="new-tab"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>New tab</button></footer>
+  </section>
+
+  <!-- ============================== Dialogs and toasts ============================== -->
+  <div class="modal-backdrop" id="modal" hidden></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</div>
+
+<!-- Copies of closed sheets, menus and dialogs fade out here. -->
+<div id="fx" aria-hidden="true"></div>
+
+<!-- The application installs its bridge (window.browserBridge) while this page loads, so the
+     scripts wait for it and then run in order. Nothing is shown until they have drawn. -->
+<script>
+(function () {
+  document.documentElement.classList.add("booting");
+  var files = ["icons.js", "motion.js", "core.js", "settings.js", "overlays.js", "main.js"];
+  function load(i) {
+    if (i >= files.length) return;
+    var s = document.createElement("script");
+    s.src = files[i];
+    s.onload = function () { load(i + 1); };
+    s.onerror = function () { document.title = "Could not load " + files[i]; };
+    document.head.appendChild(s);
+  }
+  var tries = 0;
+  (function wait() {
+    if ((window.browserBridge && typeof window.browserBridge.send === "function") || ++tries > 300) load(0);
+    else setTimeout(wait, 10);
+  })();
+})();
+</script>
+</body>
+</html>

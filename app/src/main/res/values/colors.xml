@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The window behind the interface while it loads, and behind the pages (#252523). -->
+    <color name="window_bg">#252523</color>
+</resources>

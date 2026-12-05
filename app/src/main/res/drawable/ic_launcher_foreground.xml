@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The brand mark of the interface: a circle, a horizontal line and a meridian arc. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path
+        android:pathData="M54,31.5 a22.5,22.5 0 1 0 0,45 a22.5,22.5 0 1 0 0,-45"
+        android:fillColor="#00000000"
+        android:strokeColor="#E8E4DE"
+        android:strokeWidth="4.5" />
+    <path
+        android:pathData="M33,54 L75,54"
+        android:fillColor="#00000000"
+        android:strokeColor="#E8E4DE"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M54,31.5 a33.75,33.75 0 0 1 0,45"
+        android:fillColor="#00000000"
+        android:strokeColor="#E8E4DE"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round" />
+</vector>
