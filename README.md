@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Paper
 
 A simple browser for Android, written in Kotlin. Pages are shown by the Android system WebView;
@@ -71,3 +72,6 @@ whatever the interface floats over a page is cut out of that layer.
 ## Licence
 
 GNU General Public License v3. See `LICENSE` and `NOTICE.md`.
+=======
+# Paper-Browser
+>>>>>>> 0c992d2e546129f0f6abb13afa0d41728199163f
